@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — FORMSPACE 3D</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">FORMSPACE <span>3D</span></a>
+  <nav class="pages">
+    <a href="studio.html">Studio</a>
+    <a href="templates.html">Templates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main><section><h1>Contact</h1><p id="info"></p>
+<p id="mail" hidden><a class="btn">Email us</a></p></section></main>
+<script>
+// Put your business email between the quotes
+const EMAIL = '';
+const info = document.querySelector('#info'), mail = document.querySelector('#mail');
+info.textContent = EMAIL ? 'Write to us at ' + EMAIL : 'Contact details have not been published yet.';
+if (EMAIL) { mail.hidden = false; mail.firstChild.href = 'mailto:' + EMAIL; }
+</script>
+</body>
+</html>

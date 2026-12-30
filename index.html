@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORMSPACE 3D — Design Your Space Before You Build It</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Plan cafes, salons, offices and shops in interactive 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">FORMSPACE <span>3D</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">
+    <a href="#how">How It Works</a>
+    <a href="#categories">Categories</a>
+    <a href="templates.html">Templates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#spaces">Spaces</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="tagline">Imagine It. Design It. Build It.</p>
+    <h1>Design Your Space Before You Build It.</h1>
+    <p>Plan your cafe, salon, office or shop in 3D and see the layout before spending on fit-out.</p>
+    <div class="actions">
+      <a class="btn" href="studio.html">Start Designing</a>
+      <a class="btn ghost" href="#spaces">Explore Projects</a>
+    </div>
+  </div>
+  <div class="stage" id="hero-stage" role="img" aria-label="3D view of a furnished room"></div>
+</section>
+
+<section id="how">
+  <h2>How It Works</h2>
+  <ol class="grid three steps">
+    <li><h3>Measure</h3><p>Enter width, length and height to create your room.</p></li>
+    <li><h3>Furnish</h3><p>Place furniture, then choose materials and lighting.</p></li>
+    <li><h3>Present</h3><p>Review an estimated budget and export a PDF report.</p></li>
+  </ol>
+  </section>
+
+<section id="categories" class="tint">
+  <h2>Design Categories</h2>
+  <div class="grid four">
+    <article><h3>Cafe</h3><p>Counters, seating and warm light.</p></article>
+    <article><h3>Restaurant</h3><p>Dining layouts and ambience.</p></article>
+    <article><h3>Beauty Salon</h3><p>Stations, waiting area and mirrors.</p></article>
+    <article><h3>Boutique</h3><p>Display shelving and fitting space.</p></article>
+    <article><h3>Office</h3><p>Desks, meeting and reception zones.</p></article>
+    <article><h3>Medical Clinic</h3><p>Reception and consultation rooms.</p></article>
+    <article><h3>Retail Shop</h3><p>Aisles, shelving and checkout.</p></article>
+    <article><h3>Small Studio</h3><p>Compact, flexible layouts.</p></article>
+  </div>
+</section>
+
+<section id="spaces">
+  <h2>Featured 3D Spaces</h2>
+  <p class="note">Concept rooms. Drag to rotate, scroll or pinch to zoom.</p>
+  <div class="tabs">
+    <button data-space="cafe" aria-pressed="true">Modern Cafe</button>
+    <button data-space="salon" aria-pressed="false">Beauty Salon</button>
+    <button data-space="office" aria-pressed="false">Modern Office</button>
+  </div>
+  <div class="stage wide" id="space-stage" role="img" aria-label="Rotatable 3D concept room"></div>
+</section>
+
+<section id="features" class="tint">
+  <h2>Features and Benefits</h2>
+  <div class="grid three">
+    <article><h3>Live 3D editing</h3><p>Move, rotate and resize furniture and see changes at once.</p></article>
+    <article><h3>Materials and light</h3><p>Compare wood, marble, concrete and warm or cool lighting.</p></article>
+    <article><h3>Budget estimates</h3><p>Totals in PKR with editable prices and quantities.</p></article>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why Choose FORMSPACE</h2>
+  <div class="grid three">
+    <article><h3>Decide earlier</h3><p>Spot layout problems while they are still easy to change.</p></article>
+    <article><h3>Explain clearly</h3><p>Show clients and contractors a room instead of describing it.</p></article>
+    <article><h3>Nothing to install</h3><p>It runs in a modern web browser.</p></article>
+  </div>
+</section>
+
+<section id="pricing" class="tint">
+  <h2>Pricing Plans</h2>
+  <p class="note">Proposed pricing. Payments are not open.</p>
+  <div class="grid three" id="plans"></div>
+</section>
+
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <p class="empty">No client reviews yet. Real feedback will appear here after launch.</p>
+</section>
+
+<section id="faq" class="tint">
+  <h2>FAQ</h2>
+  <details><summary>Can I design a room today?</summary><p>Yes. You can set room size, add doors, windows and furniture and view it in 3D. You can also change materials and lighting and save projects in your browser. The studio also estimates a budget and exports a PDF report.</p></details>
+  <details><summary>Are cost figures supplier quotes?</summary><p>No. Budget figures will be estimates only.</p></details>
+  <details><summary>Will it work on a phone?</summary><p>It is designed for desktop, tablet and mobile. Larger screens give more room to work.</p></details>
+  <details><summary>Where will projects be saved?</summary><p>At first, in your own browser on your own device.</p></details>
+</section>
+</main>
+
+<footer>
+  <p class="logo">FORMSPACE <span>3D</span></p>
+  <p>Imagine It. Design It. Build It.</p>
+  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="#top">Back to top</a>
+  <p class="note">© <span id="year">2026</span> FORMSPACE 3D</p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script>
+if (location.protocol === 'file:') document.querySelectorAll('.stage').forEach(s =>
+  s.innerHTML = '<p class="fallback">Open this site with a local server (see README) to view 3D.</p>');
+</script>
+</body>
+</html>

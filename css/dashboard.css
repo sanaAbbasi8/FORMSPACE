@@ -1,0 +1,7 @@
+main section{padding-block:3rem}
+#profile{display:grid;gap:1rem;max-width:420px}
+#profile label{display:grid}
+#profile input{padding:.6rem;border:1px solid var(--beige);border-radius:var(--radius);font:400 1rem var(--sans)}
+#profile .btn{justify-self:start}
+article .link{margin-right:1rem;background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+#dash-status{color:#9a3b2b}

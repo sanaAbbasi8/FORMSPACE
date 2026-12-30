@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — FORMSPACE 3D</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">FORMSPACE <span>3D</span></a>
+  <nav class="pages">
+    <a href="studio.html">Studio</a>
+    <a href="templates.html">Templates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+<section><h1>Dashboard</h1><a class="btn" href="studio.html">Create New Project</a><p id="dash-status" role="status"></p>
+  <div class="grid four" id="stats"></div></section>
+<section class="tint"><h2>Recent Projects</h2><div class="grid three" id="recent"></div></section>
+<section><h2>Saved Designs</h2><div class="grid three" id="saved"></div></section>
+<section class="tint"><h2>Profile Settings</h2>
+  <p class="note">Stored in this browser and shown on your PDF reports.</p>
+  <form id="profile">
+    <label>Name<input name="name" maxlength="60" autocomplete="name"></label>
+    <label>Business<input name="business" maxlength="60" autocomplete="organization"></label>
+    <label>Email<input name="email" type="email" maxlength="80" autocomplete="email"></label>
+    <button class="btn">Save profile</button>
+  </form></section>
+</main>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

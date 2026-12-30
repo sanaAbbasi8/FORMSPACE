@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates — FORMSPACE 3D</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html">FORMSPACE <span>3D</span></a>
+  <nav class="pages">
+    <a href="studio.html">Studio</a>
+    <a href="templates.html">Templates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <section>
+    <h1>Templates</h1>
+    <p>Start from a furnished room and edit everything in the studio.</p>
+    <div class="grid four" id="templates"></div>
+  </section>
+</main>
+<script type="module">
+import { TEMPLATES } from './js/templates.js';
+
+document.querySelector('#templates').innerHTML = Object.entries(TEMPLATES).map(([key, { name, design: { room, items } }]) => `
+  <article>
+    <h3>${name}</h3>
+    <p class="note">${room.width} × ${room.length} × ${room.height} m · ${items.length} items</p>
+    <a class="btn ghost" href="studio.html?template=${key}">Use template</a>
+  </article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+.studio .nav{padding-block:.7rem}
+.workspace{display:grid;grid-template-columns:340px 1fr;height:calc(100dvh - 3.8rem)}
+aside{overflow-y:auto;padding:1.5rem;background:var(--card);box-shadow:var(--shadow);z-index:1}
+aside details{padding:.8rem 0;max-width:none}
+aside summary{font:600 1.35rem var(--serif);margin-bottom:.5rem}
+#project-status{font:400 .75rem var(--sans);color:var(--muted)}
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:.6rem;margin-bottom:.6rem}
+input[type=color]{height:2.6rem;padding:.2rem}
+#projects{list-style:none}
+#projects li{display:grid;padding:.6rem 0;border-bottom:1px solid var(--beige);font-size:.85rem}
+#projects .link{margin-right:.8rem}
+label{display:grid;font-size:.75rem;color:var(--muted)}
+input,select{width:100%;padding:.5rem;border:1px solid var(--beige);border-radius:var(--radius);background:var(--ivory);font:400 16px var(--sans);color:var(--charcoal)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.8rem}
+.adds{display:flex;gap:.6rem}
+aside .btn{padding:.6rem 1rem}
+#message{color:#9a3b2b;font-size:.85rem;margin:.6rem 0;min-height:1.4em}
+#openings{list-style:none;margin:1rem 0}
+#openings li{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem .6rem;padding:1rem 0;border-bottom:1px solid var(--beige)}
+#openings strong{grid-column:1/3}
+.link{justify-self:end;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.view{display:flex;flex-direction:column;min-width:0;min-height:0}
+.toolbar.tabs{margin:0;padding:.8rem}
+.view .stage{flex:1;height:auto;min-height:0;touch-action:none}
+@media (max-width:900px){
+  .workspace{display:flex;flex-direction:column-reverse;justify-content:flex-end;height:auto}
+  .view{height:60dvh}
+  aside{overflow:visible}
+}
+aside .tabs{margin:.6rem 0}
+aside .tabs button{padding:.4rem .8rem}
+.check{display:flex;align-items:center;gap:.5rem;margin:.6rem 0}
+.check input{width:auto}
+input[type=range]{padding:0;accent-color:var(--champagne)}
+#warning{color:#9a3b2b;font-size:.85rem;margin:.6rem 0}
+#budget section{padding:.6rem 0;scroll-margin:0}
+#budget h3{font-size:1.1rem}
+#budget-total{font:600 .85rem var(--sans)}
+.budget-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.3rem .5rem;align-items:end;padding:.5rem 0;border-bottom:1px solid var(--beige);font-size:.8rem}
+.budget-row strong{grid-column:1/3}
+.budget-row output{padding-bottom:.5rem;text-align:right}

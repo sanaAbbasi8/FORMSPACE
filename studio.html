@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — FORMSPACE 3D</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Plan cafes, salons, offices and shops in interactive 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/studio.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body class="studio">
+<header class="nav">
+  <a class="logo" href="index.html">FORMSPACE <span>3D</span></a>
+  <nav class="pages"><a href="templates.html">Templates</a><a href="dashboard.html">Dashboard</a></nav>
+</header>
+<main class="workspace">
+  <aside>
+    <details open>
+      <summary>Project <span id="project-status" role="status"></span></summary>
+      <label>Name<input id="project-name" maxlength="60" placeholder="Untitled project"></label>
+      <div class="adds"><button type="button" class="btn" id="save">Save</button><button type="button" class="btn ghost" id="new">New</button></div>
+      <label>Start from template<select id="template"><option value="">Choose a template</option></select></label>
+    </details>
+    <details>
+      <summary>Saved projects (<span id="project-count">0</span>)</summary>
+      <ul id="projects"></ul>
+    </details>
+    <details open>
+      <summary>Furniture</summary>
+    <div id="catalog" class="tabs"></div>
+    <label class="check"><input id="snap" type="checkbox" checked> Snap to 0.25 m grid</label>
+    <label>Placed items<select id="placed"></select></label>
+    <div id="selected" hidden>
+      <label><span>Rotation <output id="rotation-value"></output></span><input id="rotation" type="range" min="0" max="345" step="15"></label>
+      <label><span>Size <output id="size-value"></output></span><input id="size" type="range" min="0.6" max="1.6" step="0.1"></label>
+      <label>Material<select id="item-material"></select></label>
+      <label>Colour<input id="item-color" type="color"></label>
+      <div class="tabs">
+        <button type="button" data-move="-1,0" aria-label="Move left">←</button>
+        <button type="button" data-move="0,-1" aria-label="Move back">↑</button>
+        <button type="button" data-move="0,1" aria-label="Move forward">↓</button>
+        <button type="button" data-move="1,0" aria-label="Move right">→</button>
+        <button type="button" id="turn">Turn 90°</button>
+        <button type="button" id="duplicate">Duplicate</button>
+        <button type="button" id="delete">Delete</button>
+      </div>
+    </div>
+    <p id="warning" role="status"></p>
+    </details>
+    <details>
+      <summary>Room size</summary>
+    <form id="room-form">
+      <div class="dims">
+        <label>Width (m)<input name="width" type="number" step="0.1" required></label>
+        <label>Length (m)<input name="length" type="number" step="0.1" required></label>
+        <label>Height (m)<input name="height" type="number" step="0.1" required></label>
+      </div>
+      <button class="btn">Update room</button>
+    </form>
+    </details>
+    <details>
+      <summary>Doors and windows</summary>
+    <div class="adds">
+      <button class="btn ghost" type="button" data-add="door">Add door</button>
+      <button class="btn ghost" type="button" data-add="window">Add window</button>
+    </div>
+    <ul id="openings"></ul>
+    </details>
+    <details>
+      <summary>Materials</summary>
+      <div class="pair"><label>Floor<select data-material="floor"></select></label><label>Colour<input type="color" data-color="floor"></label></div>
+      <div class="pair"><label>Walls<select data-material="walls"></select></label><label>Colour<input type="color" data-color="walls"></label></div>
+      <div class="pair"><label>Ceiling<select data-material="ceiling"></select></label><label>Colour<input type="color" data-color="ceiling"></label></div>
+    </details>
+    <details>
+      <summary>Lighting</summary>
+      <div id="lighting">
+        <label>Tone<select id="tone"><option value="warm">Warm</option><option value="neutral">Neutral</option><option value="cool">Cool</option></select></label>
+        <label>Ambient light<input id="ambient" type="range" min="0.3" max="2.5" step="0.1"></label>
+        <label class="check"><input id="ceiling-lights" type="checkbox"> Ceiling lights</label>
+        <label class="check"><input id="decor-lights" type="checkbox"> Decorative lamps</label>
+      </div>
+    </details>
+    <details>
+      <summary>Budget <span id="budget-total"></span></summary>
+      <p class="note">Estimates only, not supplier quotations. Edit any quantity or price.</p>
+      <div id="budget"></div>
+    </details>
+    <button type="button" class="btn" id="export">Download PDF report</button>
+    <p id="export-status" class="note" role="status"></p>
+    <p id="message" role="alert"></p>
+    <p class="note">Projects are saved only in this browser.</p>
+  </aside>
+  <div class="view">
+    <div class="toolbar tabs">
+      <button data-view="perspective" aria-pressed="true">Perspective</button>
+      <button data-view="top" aria-pressed="false">Top</button>
+      <button id="reset">Reset</button>
+      <button data-zoom="0.8" aria-label="Zoom in">+</button>
+      <button data-zoom="1.25" aria-label="Zoom out">−</button>
+    </div>
+    <div class="stage" id="studio-stage" role="img" aria-label="3D view of your room"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script type="module" src="js/studio.js"></script>
+<script>
+if (location.protocol === 'file:') document.querySelector('.stage').innerHTML =
+  '<p class="fallback">Open this site with a local server (see README) to view 3D.</p>';
+</script>
+</body>
+</html>
